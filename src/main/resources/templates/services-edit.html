@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"  xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>Admin panel</title>
@@ -34,11 +34,11 @@
     <div class="col-3">
 
         <div class="d-flex flex-column flex-shrink-0 p-3 bg-light min-vh-100" style="width: 280px;">
-            <a href="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto link-dark text-decoration-none">
+            <a href="/admin" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto link-dark text-decoration-none">
                 <svg class="bi me-2" width="40" height="32">
                     <use xlink:href="#bootstrap"></use>
                 </svg>
-                <span class="fs-4">Sidebar</span>
+                <span class="fs-4">BarberShop ADMIN</span>
             </a>
             <hr>
             <ul class="nav nav-pills flex-column mb-auto">
@@ -83,7 +83,7 @@
                     <img src="https://github.com/mdo.png" alt="" width="32" height="32" class="rounded-circle me-2">
                     <strong>mdo</strong>
                 </a>
-                <form th:action="@{/logout}"  method="post">
+                <form th:action="@{/logout}" method="post">
 
                     <button type="submit" class="btn btn-dark">
                         Log out
@@ -97,11 +97,13 @@
     <div class="col-9 mt-lg-5 ">
 
         <form method="post" action="/admin/services/edit" th:object="${service}">
-            <input th:field="${service.id}" hidden>
-            <input th:field="${service.imageLink}" hidden>
+
+                <input th:field="${service.id}"  hidden>
+                <input th:field="${service.imageLink}"  hidden>
             <div class="mb-3">
                 <label for="fullName" class="form-label">Full name</label>
-                <input th:field="${service.name}" type="text" class="form-control" id="fullName" aria-describedby="emailHelp">
+                <input th:field="${service.name}" type="text" class="form-control" id="fullName"
+                       aria-describedby="emailHelp">
             </div>
             <div class="mb-3">
                 <label for="instagramLink" class="form-label">Instagram link</label>
@@ -114,10 +116,10 @@
         <div class="row  mt-lg-5 ">
 
             <div class="col">
-                <h3>Previous image</h3>
+                <h3>Actual image</h3>
                 <img height="100px" th:src="${service.getImageLink()}">
             </div>
-            <div  class="col">
+            <div class="col">
                 <form method="post" th:action="@{|/images/service/${service.getId()}|}" enctype="multipart/form-data">
                     Select File: <input onchange="changeOnFile(event)" type="file" name="file"/>
                     <button class="btn btn-warning" type="submit">Submit</button>
@@ -141,7 +143,7 @@
 <script src="/js/custom.js"></script>
 <script>
 
-    function changeOnFile(event){
+    function changeOnFile(event) {
         let image = document.createElement('img');
         console.log(URL.createObjectURL(event.target.files[0]))
         image.src = URL.createObjectURL(event.target.files[0]);
@@ -156,7 +158,6 @@
 
         div.appendChild(h6);
         div.appendChild(image);
-
 
 
     }
